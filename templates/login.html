@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Login</h1>
+<form method="post" class="col-md-5">
+  <input class="form-control mb-2" name="username" placeholder="Username" required>
+  <input class="form-control mb-3" name="password" type="password" placeholder="Password" required>
+  <button class="btn btn-primary">Login</button>
+</form>
+<p class="text-muted mt-3">Demo only: admin/admin123, worker1/worker123, customer1/customer123</p>
+{% endblock %}

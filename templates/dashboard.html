@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Welcome, {{ user.username }} ({{ user.role }})</h1>
+
+{% if user.role == 'Customer' %}
+<h3>Book a service</h3>
+<form method="post" action="{{ url_for('book') }}" class="row g-2 mb-4">
+  <div class="col-md-3">
+    <select class="form-select" name="service_id">
+      {% for s in services %}<option value="{{ s.id }}">{{ s.name }} - Rs {{ s.base_price }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-5"><input class="form-control" name="address" placeholder="Your address" required></div>
+  <div class="col-md-2"><input class="form-control" name="preferred_date" type="date" required></div>
+  <div class="col-md-2"><button class="btn btn-success w-100">Book</button></div>
+</form>
+{% endif %}
+
+<h3>{% if user.role == 'Customer' %}My bookings{% else %}Jobs assigned to me{% endif %}</h3>
+<table class="table">
+  <tr><th>ID</th><th>Service</th><th>Date</th><th>Address</th><th>Status</th><th></th></tr>
+  {% for b in bookings %}
+  <tr>
+    <td>{{ b.id }}</td><td>{{ b.service_name }}</td><td>{{ b.preferred_date }}</td>
+    <td>{{ b.address }}</td>
+    <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+    <td>
+      {% if user.role == 'Worker' and b.status == 'Assigned' %}
+      <form method="post" action="{{ url_for('complete', booking_id=b.id) }}">
+        <button class="btn btn-success btn-sm">Mark completed</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No bookings yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

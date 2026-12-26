@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Book a home service</h1>
+<form class="d-flex mb-4" method="get">
+  <input class="form-control me-2" name="q" value="{{ query }}"
+         placeholder="Search services, e.g. cleaning">
+  <button class="btn btn-primary">Search</button>
+</form>
+<div class="row">
+  {% for s in services %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">{{ s.name }}</h5>
+      <p class="card-text">{{ s.description }}</p>
+      <p class="fw-bold">From Rs {{ s.base_price }}</p>
+      <a class="btn btn-outline-primary btn-sm" href="{{ url_for('login') }}">Book now</a>
+    </div></div>
+  </div>
+  {% else %}
+  <p>No services match your search.</p>
+  {% endfor %}
+</div>
+{% endblock %}

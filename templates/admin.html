@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Admin dashboard</h1>
+<div class="row mb-4">
+  <div class="col-md-3"><div class="card"><div class="card-body">Total bookings<br><strong class="fs-3">{{ stats.total }}</strong></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body">Pending<br><strong class="fs-3">{{ stats.pending }}</strong></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body">Completed<br><strong class="fs-3">{{ stats.completed }}</strong></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body">Users<br><strong class="fs-3">{{ stats.users }}</strong></div></div></div>
+</div>
+<table class="table">
+  <tr><th>ID</th><th>Service</th><th>Customer</th><th>Worker</th><th>Date</th><th>Status</th><th>Assign worker</th></tr>
+  {% for b in bookings %}
+  <tr>
+    <td>{{ b.id }}</td><td>{{ b.service_name }}</td><td>{{ b.customer_name }}</td>
+    <td>{{ b.worker_name or '-' }}</td><td>{{ b.preferred_date }}</td>
+    <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+    <td>
+      <form method="post" action="{{ url_for('assign', booking_id=b.id) }}" class="d-flex">
+        <select class="form-select form-select-sm me-1" name="worker_id">
+          {% for w in workers %}<option value="{{ w.id }}">{{ w.username }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-primary btn-sm">Assign</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7">No bookings yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

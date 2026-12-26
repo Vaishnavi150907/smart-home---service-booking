@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Create account</h1>
+<form method="post" class="col-md-5">
+  <input class="form-control mb-2" name="username" placeholder="Username" required>
+  <input class="form-control mb-2" name="password" type="password" placeholder="Password" required>
+  <select class="form-select mb-3" name="role">
+    <option>Customer</option>
+    <option>Worker</option>
+  </select>
+  <button class="btn btn-primary">Register</button>
+</form>
+{% endblock %}
